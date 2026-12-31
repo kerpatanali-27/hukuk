@@ -9,29 +9,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Crect x='3' y='3' width='58' height='58' fill='%23530506' stroke='%23E5C4A9' stroke-width='2'/%3E%3Cpath d='M32 14v36M19 23h26M19 23l-6 13h12l-6-13zM45 23l-6 13h12l-6-13zM24 50h16' fill='none' stroke='%23E5C4A9' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <a href="#ana-sayfa" class="skip-link" data-i18n="skip">İçeriğe geç</a>
 
-<!-- Altın Parıltı / Konfeti Canvas & Özel Hukuk Çekici İmleci -->
-<canvas id="sparkleCanvas" aria-hidden="true"></canvas>
-<div id="gavelCursor" class="gavel-cursor" aria-hidden="true">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40">
-    <path d="M22 21 L41 40" stroke="#530506" stroke-width="5" stroke-linecap="square"/>
-    <path d="M22 21 L41 40" stroke="#E5C4A9" stroke-width="1.6" stroke-linecap="square"/>
-    <rect x="38" y="37" width="6" height="6" transform="rotate(45 41 40)" fill="#E5C4A9"/>
-    <g transform="rotate(-45 18 17)">
-      <rect x="9" y="11" width="18" height="12" rx="1" fill="#180506" stroke="#E5C4A9" stroke-width="1.8"/>
-      <rect x="6" y="9.5" width="4" height="15" rx="0.5" fill="#E5C4A9"/>
-      <rect x="26" y="9.5" width="4" height="15" rx="0.5" fill="#E5C4A9"/>
-      <line x1="18" y1="11" x2="18" y2="23" stroke="#969588" stroke-width="1.2"/>
-    </g>
-  </svg>
-</div>
-
+<img id="gavelCursor" class="gavel-img" src="assets/tokmak.png" alt="" aria-hidden="true">
+<img id="strike" class="strike" src="assets/takoz.png" alt="" aria-hidden="true">
 <!-- 17. Bildirim (Toast) Alanı -->
 <div id="toastStack" class="toast-stack" role="region" aria-live="polite" aria-label="Bildirimler"></div>
 
@@ -51,7 +37,7 @@
       </span>
       <span class="logo-text">
         <!-- 11. Dağılan Yazı (hover'da harfler nazikçe dağılıp toparlanır) -->
-        <strong class="scatter-text" data-scatter="TİMSAH">TİMSAH</strong>
+        <strong>TİMSAH</strong>
         <small data-i18n="brand.sub">Hukuk Bürosu</small>
       </span>
     </a>
@@ -62,6 +48,7 @@
       <a href="#uzmanlik" data-i18n="nav.practice">Çalışma Alanları</a>
       <a href="#ekibimiz" data-i18n="nav.team">Ekibimiz</a>
       <a href="#yayinlar" data-i18n="nav.pubs">İçtihatlar</a>
+      <a href="#haklar" data-i18n="nav.guide">Rehber</a>
       <a href="#hesaplama" data-i18n="nav.calc">Hesaplayıcı</a>
       <a href="#sss" data-i18n="nav.faq">SSS</a>
       <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
@@ -69,6 +56,7 @@
     </nav>
 
     <div class="nav-right">
+      <button type="button" class="sound-btn" id="soundBtn" aria-pressed="true">Ses açık</button>
       <div class="lang-switch" role="group" aria-label="Dil seçimi / Language selector">
         <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
         <span class="lang-sep" aria-hidden="true">/</span>
@@ -87,24 +75,22 @@
   <section class="hero" id="ana-sayfa">
     <div class="container hero-grid">
       <div class="hero-copy reveal active">
-        <p class="eyebrow eyebrow-live">
+        <p class="eyebrow">
           <!-- 15. Canlı Parıltı -->
-          <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="hero.eyebrow">ÜMRANİYE · İSTANBUL · AVUKATLIK VE DANIŞMANLIK</span>
         </p>
         <!-- 14. Parlayan Yazı -->
-        <h1 class="hero-title" data-i18n-html="hero.title">Hukukta Kesinlik,<br><span class="shimmer-text">İlkeli ve Disiplinli</span> Temsil</h1>
+        <h1 class="hero-title" data-i18n-html="hero.title">Hukukta Kesinlik,<br><span class="accent">İlkeli ve Disiplinli</span> Temsil</h1>
         <p class="lead" data-i18n="hero.lead">Timsah Hukuk Bürosu; bireysel ve kurumsal uyuşmazlıklarda mevzuat hâkimiyeti, sır saklama yükümlülüğü ve şeffaf süreç yönetimi ile hukuki temsil ve danışmanlık hizmeti sunar.</p>
         <div class="actions">
-          <a href="#randevu" class="btn btn-primary live-glint" data-i18n="hero.cta1">Ön Görüşme Talep Et</a>
+          <a href="#randevu" class="btn btn-primary" data-i18n="hero.cta1">Ön Görüşme Talep Et</a>
           <a href="#uzmanlik" class="btn btn-outline" data-i18n="hero.cta2">Çalışma Alanlarını İncele</a>
         </div>
       </div>
 
       <!-- 1. 3D Eğilme -->
       <aside class="hero-crest reveal active" aria-label="Timsah Hukuk Bürosu Mührü">
-        <div class="crest-frame tilt-3d">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <div class="crest-frame">
           <svg class="crest-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="146" height="146" fill="none" aria-hidden="true">
             <rect x="12" y="12" width="156" height="156" stroke="#969588" stroke-opacity="0.35" stroke-width="1"/>
             <rect x="20" y="20" width="140" height="140" stroke="#E5C4A9" stroke-opacity="0.55" stroke-width="1"/>
@@ -155,7 +141,7 @@
       <div class="reveal">
         <p class="eyebrow" data-i18n="about.eyebrow">01 · KURUMSAL YAKLAŞIM</p>
         <!-- 13. Yazı Açılışı -->
-        <h2 class="text-reveal" data-i18n="about.title">Sözleşmeden Yargılamaya, Ölçülü ve Tutarlı Hukuki Disiplin</h2>
+        <h2  data-i18n="about.title">Sözleşmeden Yargılamaya, Ölçülü ve Tutarlı Hukuki Disiplin</h2>
         <p class="body-text" data-i18n="about.p1">Timsah Hukuk Bürosu, İstanbul Ümraniye merkezli ofisinde Avukatlık Kanunu ve Türkiye Barolar Birliği Meslek Kuralları çerçevesinde faaliyet göstermektedir. Önleyici hukuk danışmanlığından yüksek yargı kanun yollarına kadar her dosya kendi delil ve mevzuat bütünlüğü içinde ele alınır.</p>
         <p class="body-text" data-i18n="about.p2">Reklam niteliği taşımayan, ölçülü ve sonuç odaklı bir mesleki anlayışla; müvekkillerimize yargılama risklerini, yasal süreleri ve masraf kalemlerini her aşamada açık biçimde aktarırız.</p>
 
@@ -215,13 +201,12 @@
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="practice.eyebrow">02 · FAALİYET ALANLARI</p>
-        <h2 class="text-reveal" data-i18n="practice.title">Çalışma Alanlarımız</h2>
+        <h2  data-i18n="practice.title">Çalışma Alanlarımız</h2>
         <p class="section-desc" data-i18n="practice.desc">Bireysel ve kurumsal müvekkillerimize dava takibi, arabuluculuk ve önleyici danışmanlık sunduğumuz temel hukuk disiplinleri.</p>
       </header>
 
       <div class="practice-grid">
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 3L4 6.5v5.5c0 4.9 3.4 8.3 8 9 4.6-.7 8-4.1 8-9V6.5L12 3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
@@ -230,10 +215,10 @@
           </div>
           <h3 data-i18n="pc.1.t">Ceza Hukuku</h3>
           <p data-i18n="pc.1.d">Soruşturma ve kovuşturma aşamalarında müdafilik ve katılan vekilliği, ifade süreçleri, itiraz, istinaf ve temyiz başvuruları.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.1.0">İfade ve sorgu öncesi hazırlık</li><li data-i18n="ar.1.1">Tutukluluğa itiraz</li><li data-i18n="ar.1.2">Mağdur ve katılan vekilliği</li></ul></details>
         </article>
 
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 15c2.5.2 5 1.8 5 5"/></svg>
@@ -242,10 +227,10 @@
           </div>
           <h3 data-i18n="pc.2.t">Aile Hukuku</h3>
           <p data-i18n="pc.2.d">Anlaşmalı ve çekişmeli boşanma davaları, velayet, nafaka, tazminat ve mal rejimi tasfiyesi süreçlerinde gizlilik esaslı temsil.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.2.0">Anlaşmalı boşanma protokolü</li><li data-i18n="ar.2.1">Velayet ve kişisel ilişki</li><li data-i18n="ar.2.2">Nafaka artırım ve indirim davaları</li></ul></details>
         </article>
 
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="3" y="7.5" width="18" height="12.5"/><path d="M8.5 7.5V4.5h7v3"/><line x1="3" y1="12.5" x2="21" y2="12.5"/></svg>
@@ -254,10 +239,10 @@
           </div>
           <h3 data-i18n="pc.3.t">Şirketler &amp; Ticaret Hukuku</h3>
           <p data-i18n="pc.3.d">Ticari sözleşmelerin hazırlanması ve incelenmesi, şirket kuruluşu, ortaklar arası uyuşmazlıklar ve kurumsal danışmanlık.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.3.0">Ortaklık sözleşmeleri</li><li data-i18n="ar.3.1">Ticari alacak takibi</li><li data-i18n="ar.3.2">Genel kurul kararlarının iptali</li></ul></details>
         </article>
 
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M14 2H6v20h12V8l-4-6z"/><polyline points="14 2 14 8 18 8"/><line x1="8.5" y1="13" x2="15.5" y2="13"/><line x1="8.5" y1="17" x2="13.5" y2="17"/></svg>
@@ -266,10 +251,10 @@
           </div>
           <h3 data-i18n="pc.4.t">İş ve Sosyal Güvenlik Hukuku</h3>
           <p data-i18n="pc.4.d">Kıdem, ihbar ve fazla mesai alacakları, işe iade davaları, iş sözleşmesi revizyonu ve zorunlu arabuluculuk süreçleri.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.4.0">İşe iade</li><li data-i18n="ar.4.1">Mobbing kaynaklı talepler</li><li data-i18n="ar.4.2">İş kazası tazminatı</li></ul></details>
         </article>
 
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="3" y="4" width="18" height="12"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/><path d="M9.5 10l1.6 1.6 3.4-3.4"/></svg>
@@ -278,10 +263,10 @@
           </div>
           <h3 data-i18n="pc.5.t">Bilişim &amp; KVKK Hukuku</h3>
           <p data-i18n="pc.5.d">Kişisel verilerin korunması uyum süreçleri, VERBİS yükümlülükleri, erişim engelleme başvuruları ve bilişim suçları.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.5.0">Aydınlatma ve açık rıza metinleri</li><li data-i18n="ar.5.1">Veri ihlali bildirimi</li><li data-i18n="ar.5.2">İçerik kaldırma başvuruları</li></ul></details>
         </article>
 
-        <article class="practice-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
+        <article class="practice-card reveal">
           <div class="practice-top">
             <div class="icon-frame" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
@@ -290,17 +275,20 @@
           </div>
           <h3 data-i18n="pc.6.t">Gayrimenkul &amp; Kira Hukuku</h3>
           <p data-i18n="pc.6.d">Tapu iptali ve tescil, kira tespit ve tahliye davaları, kat karşılığı inşaat sözleşmeleri ve ortaklığın giderilmesi.</p>
+          <details><summary data-i18n="ar.more">Sık görülen işler</summary><ul><li data-i18n="ar.6.0">Tahliye taahhüdü ve ihtarname</li><li data-i18n="ar.6.1">Kira bedeli tespiti</li><li data-i18n="ar.6.2">Kat mülkiyeti uyuşmazlıkları</li></ul></details>
         </article>
       </div>
     </div>
   </section>
+
+  <section class="section" id="haklar"><div class="container"><header class="section-head"><h2 data-i18n="g.title">İlk Anda Bilmeniz Gerekenler</h2><p class="section-desc" data-i18n="g.desc">Genel bilgilendirmedir; somut olayınız için avukata danışın.</p></header><div class="guide-grid"><article class="track-card"><h3 data-i18n="g.0.t">Gözaltına alınırsanız</h3><ul class="check"><li data-i18n="g.0.0">Susma hakkınız vardır.</li><li data-i18n="g.0.1">İfadeden önce avukat isteyebilirsiniz.</li><li data-i18n="g.0.2">Yakınlarınıza haber verilmesini isteyebilirsiniz.</li><li data-i18n="g.0.3">Okumadığınız tutanağı imzalamayın.</li></ul></article><article class="track-card"><h3 data-i18n="g.1.t">Ödeme emri aldıysanız</h3><ul class="check"><li data-i18n="g.1.0">Tebliğ tarihini not edin.</li><li data-i18n="g.1.1">İlamsız takipte itiraz süresi 7 gündür.</li><li data-i18n="g.1.2">Kambiyo senedine dayalı takipte süre ve yol farklıdır.</li><li data-i18n="g.1.3">Süre geçerse takip kesinleşebilir.</li></ul></article><article class="track-card"><h3 data-i18n="g.2.t">İşten çıkarıldıysanız</h3><ul class="check"><li data-i18n="g.2.0">Fesih bildirimini yazılı isteyin.</li><li data-i18n="g.2.1">Anlamadığınız ibraname veya istifa metnini imzalamayın.</li><li data-i18n="g.2.2">İşe iade için 1 ay içinde arabulucuya başvurun.</li><li data-i18n="g.2.3">Bordro, mesaj ve tanık bilgilerini saklayın.</li></ul></article><article class="track-card"><h3 data-i18n="g.3.t">Kira uyuşmazlığında</h3><ul class="check"><li data-i18n="g.3.0">Sözleşmeyi ve ödeme dekontlarını saklayın.</li><li data-i18n="g.3.1">İhtarları yazılı ve ispatlanabilir yolla yapın.</li><li data-i18n="g.3.2">Kira davalarından önce arabuluculuk zorunludur.</li><li data-i18n="g.3.3">Anahtar teslimini tutanakla yapın.</li></ul></article></div></div></section>
 
   <!-- ÇALIŞMA METODOLOJİSİ -->
   <section class="section section-burgundy" id="metodoloji">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="proc.eyebrow">03 · DOSYA YÖNETİMİ</p>
-        <h2 class="text-reveal" data-i18n="proc.title">Çalışma Metodolojimiz</h2>
+        <h2  data-i18n="proc.title">Çalışma Metodolojimiz</h2>
       </header>
       <div class="process-grid">
         <div class="process-step reveal">
@@ -327,30 +315,38 @@
     </div>
   </section>
 
+  <section class="section section-bordered" id="dosya-takibi">
+    <div class="container">
+      <header class="section-head"><h2 data-i18n="tr.title">Dosyanız Nasıl Takip Edilir?</h2></header>
+      <div class="practice-grid">
+<article class="track-card"><h3 data-i18n="tr.0.t">Dava dosyası takibi</h3><p data-i18n="tr.0.d">Her dosyanın mahkemesi, esas numarası, aşaması ve sıradaki işlemi tek yerde kayıtlı tutulur.</p></article>
+<article class="track-card"><h3 data-i18n="tr.1.t">İcra dosyası takibi</h3><p data-i18n="tr.1.d">Ödeme emri, itiraz, haciz ve tahsilat adımları tarihleriyle izlenir.</p></article>
+<article class="track-card"><h3 data-i18n="tr.2.t">Duruşma ve süre ajandası</h3><p data-i18n="tr.2.d">Duruşma günleri ve hak düşürücü süreler sorumlu avukata atanır ve önceden hatırlatılır.</p></article>
+<article class="track-card"><h3 data-i18n="tr.3.t">Evrak düzeni</h3><p data-i18n="tr.3.d">Dilekçe, tebligat ve deliller dosya bazında saklanır; gelen ve giden evrak kayda alınır.</p></article>
+<article class="track-card"><h3 data-i18n="tr.4.t">Masraf ve hesap dökümü</h3><p data-i18n="tr.4.d">Harç, gider avansı ve vekâlet ücreti kalemleri ayrı ayrı gösterilir.</p></article>
+<article class="track-card"><h3 data-i18n="tr.5.t">Müvekkil bilgilendirme</h3><p data-i18n="tr.5.d">Dosyadaki gelişmeler yazılı olarak aktarılır ve sorularınız sorumlu avukata iletilir.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- EKİBİMİZ (8. Profil Dalgası) -->
   <section class="section section-bordered" id="ekibimiz">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="team.eyebrow">04 · AVUKAT KADROMUZ</p>
-        <h2 class="text-reveal" data-i18n="team.title">Ekibimiz</h2>
+        <h2  data-i18n="team.title">Ekibimiz</h2>
         <p class="section-desc" data-i18n="team.desc">İstanbul Barosu'na kayıtlı avukat kadromuz, meslek etiği ve dosya odaklı iş bölümüyle görev yapmaktadır.</p>
       </header>
-
+      <p class="portrait-note" data-i18n="team.note">Görseller temsilidir.</p>
       <div class="team-grid">
-        <article class="team-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
-          <div class="team-monogram-box">
-            <div class="profile-wave-wrap">
-              <span class="profile-wave" aria-hidden="true"></span>
-              <span class="profile-wave wave-2" aria-hidden="true"></span>
-              <span class="team-monogram">MT</span>
-            </div>
-            <span class="team-baro" data-i18n="team.bar">İstanbul Barosu</span>
-          </div>
+        <article class="team-card reveal">
+          <div class="portrait"><span class="mono">MT</span><img src="assets/mehmet-timsah.jpg" alt="Av. Mehmet Timsah" onerror="this.remove()"></div>
           <div class="team-body">
             <h3>Av. Mehmet Timsah</h3>
+            <p class="team-age"><span data-i18n="team.age">Yaş</span>: 46</p>
             <p class="team-role" data-i18n="tm.1.r">Kurucu Avukat</p>
             <p class="team-bio" data-i18n="tm.1.b">Ceza yargılaması, bilişim suçları ve ticari uyuşmazlıkların çözümünde savunma ve temsil faaliyetlerini yürütmektedir.</p>
+            <ul class="check"><li data-i18n="w.1.0">Ceza soruşturma ve kovuşturmaları</li><li data-i18n="w.1.1">Bilişim suçları</li><li data-i18n="w.1.2">Ticari uyuşmazlıklar</li></ul>
             <ul class="team-tags">
               <li data-i18n="pc.1.t">Ceza Hukuku</li>
               <li data-i18n="tm.1.tag2">Bilişim Hukuku</li>
@@ -358,20 +354,14 @@
           </div>
         </article>
 
-        <article class="team-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
-          <div class="team-monogram-box">
-            <div class="profile-wave-wrap">
-              <span class="profile-wave" aria-hidden="true"></span>
-              <span class="profile-wave wave-2" aria-hidden="true"></span>
-              <span class="team-monogram">EK</span>
-            </div>
-            <span class="team-baro" data-i18n="team.bar">İstanbul Barosu</span>
-          </div>
+        <article class="team-card reveal">
+          <div class="portrait"><span class="mono">EK</span><img src="assets/elif-karahan.jpg" alt="Av. Elif Karahan" onerror="this.remove()"></div>
           <div class="team-body">
             <h3>Av. Elif Karahan</h3>
+            <p class="team-age"><span data-i18n="team.age">Yaş</span>: 34</p>
             <p class="team-role" data-i18n="tm.2.r">Avukat</p>
             <p class="team-bio" data-i18n="tm.2.b">Aile hukuku, miras paylaşımı, işçi-işveren alacakları ve zorunlu arabuluculuk süreçlerine odaklanmaktadır.</p>
+            <ul class="check"><li data-i18n="w.2.0">Boşanma ve velayet</li><li data-i18n="w.2.1">Miras paylaşımı</li><li data-i18n="w.2.2">İşçilik alacakları</li></ul>
             <ul class="team-tags">
               <li data-i18n="pc.2.t">Aile Hukuku</li>
               <li data-i18n="tm.2.tag2">İş Hukuku</li>
@@ -379,20 +369,14 @@
           </div>
         </article>
 
-        <article class="team-card tilt-3d reveal">
-          <div class="tilt-glint" aria-hidden="true"></div>
-          <div class="team-monogram-box">
-            <div class="profile-wave-wrap">
-              <span class="profile-wave" aria-hidden="true"></span>
-              <span class="profile-wave wave-2" aria-hidden="true"></span>
-              <span class="team-monogram">KA</span>
-            </div>
-            <span class="team-baro" data-i18n="team.bar">İstanbul Barosu</span>
-          </div>
+        <article class="team-card reveal">
+          <div class="portrait"><span class="mono">KA</span><img src="assets/kerem-aksoy.jpg" alt="Av. Kerem Aksoy" onerror="this.remove()"></div>
           <div class="team-body">
             <h3>Av. Kerem Aksoy</h3>
+            <p class="team-age"><span data-i18n="team.age">Yaş</span>: 38</p>
             <p class="team-role" data-i18n="tm.3.r">Avukat</p>
             <p class="team-bio" data-i18n="tm.3.b">Gayrimenkul, kira uyuşmazlıkları, ticari sözleşmeler ve KVKK uyum projeleri alanlarında görev almaktadır.</p>
+            <ul class="check"><li data-i18n="w.3.0">Kira ve tapu davaları</li><li data-i18n="w.3.1">Ticari sözleşmeler</li><li data-i18n="w.3.2">KVKK uyumu</li></ul>
             <ul class="team-tags">
               <li data-i18n="tm.3.tag1">Gayrimenkul</li>
               <li data-i18n="tm.3.tag2">KVKK &amp; Şirketler</li>
@@ -408,12 +392,12 @@
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="pub.eyebrow">05 · BİLGİ VE İÇTİHAT</p>
-        <h2 class="text-reveal" data-i18n="pub.title">Hukuki Yayınlar &amp; Emsal Kararlar</h2>
+        <h2  data-i18n="pub.title">Hukuki Yayınlar &amp; Emsal Kararlar</h2>
         <p class="section-desc" data-i18n="pub.desc">Yargıtay'ın yerleşik içtihatlarına ilişkin bilgilendirme amaçlı özet değerlendirmeler.</p>
       </header>
 
-      <div class="pub-grid card-fan" id="pubFan">
-        <article class="pub-card fan-item fan-left">
+      <div class="pub-grid" id="pubFan">
+        <article class="pub-card">
           <div class="pub-meta">
             <span class="pub-chamber" data-i18n="pb.1.ch">Yargıtay 9. Hukuk Dairesi</span>
             <time datetime="2026-12-12" data-i18n="pb.1.dt">12 Aralık 2026</time>
@@ -433,7 +417,7 @@
           </div>
         </article>
 
-        <article class="pub-card fan-item fan-center">
+        <article class="pub-card">
           <div class="pub-meta">
             <span class="pub-chamber" data-i18n="pb.2.ch">Yargıtay 12. Ceza Dairesi</span>
             <time datetime="2026-11-28" data-i18n="pb.2.dt">28 Kasım 2026</time>
@@ -453,7 +437,7 @@
           </div>
         </article>
 
-        <article class="pub-card fan-item fan-right">
+        <article class="pub-card">
           <div class="pub-meta">
             <span class="pub-chamber" data-i18n="pb.3.ch">Yargıtay 3. Hukuk Dairesi</span>
             <time datetime="2026-11-10" data-i18n="pb.3.dt">10 Kasım 2026</time>
@@ -476,12 +460,29 @@
     </div>
   </section>
 
+  <section class="section" id="sureler">
+    <div class="container narrow">
+      <header class="section-head">
+        <h2 data-i18n="dl.title">Kaçırılmaması Gereken Süreler</h2>
+        <p class="section-desc" data-i18n="dl.desc">Genel kurallardır. Özel kanunlarda farklı süre olabilir; dosyanız için avukata danışın.</p>
+      </header>
+      <table class="deadlines"><tbody>
+<tr><th scope="row" data-i18n="dl.0.a">İşe iade: arabulucuya başvuru</th><td data-i18n="dl.0.b">Fesih bildiriminden itibaren 1 ay</td></tr>
+<tr><th scope="row" data-i18n="dl.1.a">İşe iade: anlaşma olmazsa dava</th><td data-i18n="dl.1.b">Son tutanaktan itibaren 2 hafta</td></tr>
+<tr><th scope="row" data-i18n="dl.2.a">Kıdem ve ihbar tazminatı zamanaşımı</th><td data-i18n="dl.2.b">5 yıl</td></tr>
+<tr><th scope="row" data-i18n="dl.3.a">İlamsız icrada ödeme emrine itiraz</th><td data-i18n="dl.3.b">Tebliğden itibaren 7 gün</td></tr>
+<tr><th scope="row" data-i18n="dl.4.a">Hukuk davalarında istinaf</th><td data-i18n="dl.4.b">Gerekçeli kararın tebliğinden itibaren 2 hafta</td></tr>
+<tr><th scope="row" data-i18n="dl.5.a">İdari dava açma süresi</th><td data-i18n="dl.5.b">Kural olarak 60 gün (vergi mahkemesinde 30 gün)</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
   <!-- TAZMİNAT HESAPLAYICI (2. Rakam Girişi + 10. Hata Titremesi + 12. İskelet Yükleme) -->
   <section class="section section-bordered" id="hesaplama">
     <div class="container narrow">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="calc.eyebrow">06 · BİLGİLENDİRME ARACI</p>
-        <h2 class="text-reveal" data-i18n="calc.title">Kıdem ve İhbar Tazminatı Hesaplayıcı</h2>
+        <h2  data-i18n="calc.title">Kıdem ve İhbar Tazminatı Hesaplayıcı</h2>
         <p class="section-desc" data-i18n="calc.desc">Çalışma tarihleri ve brüt ücret bilgilerine göre tahmini tazminat kalemlerini görüntüleyin.</p>
       </header>
 
@@ -507,7 +508,7 @@
           <input type="number" id="taxBase" min="0" step="0.01" inputmode="decimal" placeholder="Bordronuzda yer alır; boş bırakılırsa 0 kabul edilir" data-i18n-ph="calc.taxBasePh">
         </label>
         <div id="calcAlert" class="alert full" role="alert" hidden></div>
-        <button type="submit" class="btn btn-primary live-glint full" data-i18n="calc.submit">Tazminatı Hesapla</button>
+        <button type="submit" class="btn btn-primary full" data-i18n="calc.submit">Tazminatı Hesapla</button>
       </form>
 
       <!-- 12. İskelet Yükleme (Hesaplama sırasında) -->
@@ -565,7 +566,7 @@
     <div class="container narrow">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="form.eyebrow">07 · ÖN DEĞERLENDİRME</p>
-        <h2 class="text-reveal" data-i18n="form.title">Randevu Talep Formu</h2>
+        <h2  data-i18n="form.title">Randevu Talep Formu</h2>
         <p class="section-desc" data-i18n="form.desc">Ümraniye ofisimizde yüz yüze veya çevrim içi görüşme planlamak için aşağıdaki formu doldurabilirsiniz.</p>
       </header>
 
@@ -629,7 +630,7 @@
         </div>
 
         <div id="formAlert" class="alert full" role="alert" hidden></div>
-        <button type="submit" class="btn btn-primary live-glint full" data-i18n="form.submit">Randevu Talebini Gönder</button>
+        <button type="submit" class="btn btn-primary full" data-i18n="form.submit">Talep E-postasını Hazırla</button>
       </form>
 
       <!-- 7. Onay İşareti (Bulanıktan netleşen + çizilen SVG tik) -->
@@ -640,9 +641,12 @@
             <path d="M14 27L22.5 35.5L38 18" stroke="#E5C4A9" stroke-width="3" stroke-linecap="square" class="check-path"/>
           </svg>
         </div>
-        <h3 data-i18n="form.okTitle">Talebiniz Kaydedildi</h3>
-        <p data-i18n="form.okText">Randevu talebiniz tarafımıza ulaşmıştır; en kısa sürede iletişim bilgileriniz üzerinden dönüş yapılacaktır.</p>
-        <p class="hint" id="demoNote" data-i18n="form.demo" hidden>Demo modu: Form henüz bir sunucu uç noktasına bağlı değildir; bilgileriniz dışarıya iletilmemiştir.</p>
+        <h3 data-i18n="form.okTitle">E-postanız hazır</h3>
+        <p data-i18n="form.okText">Talep henüz iletilmedi. Aşağıdan birini seçin ve açılan e-postada Gönder’e basın.</p>
+        <div class="actions">
+          <a class="btn btn-primary" id="gmailLink" target="_blank" rel="noopener" data-i18n="form.gmail">Gmail ile gönder</a>
+          <a class="btn btn-outline" id="mailLink" data-i18n="form.mailApp">E-posta uygulamasıyla gönder</a>
+        </div>
         <button type="button" class="btn btn-outline btn-sm" id="newRequest" data-i18n="form.newReq">Yeni Talep Oluştur</button>
       </div>
     </div>
@@ -653,7 +657,7 @@
     <div class="container narrow">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="faq.eyebrow">08 · MERAK EDİLENLER</p>
-        <h2 class="text-reveal" data-i18n="faq.title">Sıkça Sorulan Sorular</h2>
+        <h2  data-i18n="faq.title">Sıkça Sorulan Sorular</h2>
       </header>
 
       <div class="accordion reveal" id="accordion">
@@ -721,7 +725,7 @@
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow" data-i18n="cnt.eyebrow">09 · ULAŞIM VE İLETİŞİM</p>
-        <h2 class="text-reveal" data-i18n="cnt.title">Ümraniye Merkez Ofis</h2>
+        <h2  data-i18n="cnt.title">Ümraniye Merkez Ofis</h2>
       </header>
       <div class="contact-band reveal">
         <div class="contact-cell">
@@ -737,6 +741,7 @@
             </span>
             <span data-i18n="cnt.copy">Kopyala</span>
           </button>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Saray+Mah.+Dr.+Adnan+B%C3%BCy%C3%BCkdeniz+Cad.+No+14+%C3%9Cmraniye" target="_blank" rel="noopener" data-i18n="cnt.map">Haritada aç</a>
         </div>
 
         <div class="contact-cell">
@@ -744,8 +749,8 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
           <span class="contact-label" data-i18n="cnt.phoneLabel">Telefon &amp; E-posta</span>
-          <p><a href="tel:+902165412400">+90 (216) 541 24 00</a><br><a href="mailto:info@timsahhukuk.av.tr">info@timsahhukuk.av.tr</a></p>
-          <button type="button" class="copy-chip" data-copy="info@timsahhukuk.av.tr">
+          <p><a href="tel:+902165412400">+90 (216) 541 24 00</a><br><a href="mailto:kerpatanali@gmail.com">kerpatanali@gmail.com</a></p>
+          <button type="button" class="copy-chip" data-copy="kerpatanali@gmail.com">
             <span class="swap-icon">
               <svg class="ic-default" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="9" width="12" height="12"/><path d="M5 15H3V3h12v2"/></svg>
               <svg class="ic-done" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 12 10 18 20 6"/></svg>
@@ -809,7 +814,7 @@
       <h4 data-i18n="ft.contact">Doğrudan İletişim</h4>
       <ul class="footer-links">
         <li><a href="tel:+902165412400">+90 (216) 541 24 00</a></li>
-        <li><a href="mailto:info@timsahhukuk.av.tr">info@timsahhukuk.av.tr</a></li>
+        <li><a href="mailto:kerpatanali@gmail.com">kerpatanali@gmail.com</a></li>
         <li>Ümraniye / İstanbul</li>
       </ul>
     </div>
@@ -871,13 +876,13 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span data-i18n="nav.cta">Randevu</span>
     </a>
-    <button type="button" class="fab-item" data-copy="info@timsahhukuk.av.tr">
+    <button type="button" class="fab-item" data-copy="kerpatanali@gmail.com">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><polyline points="3 7 12 13 21 7"/></svg>
       <span data-i18n="cnt.copyMail">E-postayı Kopyala</span>
     </button>
   </div>
 
-  <button type="button" class="fab-trigger live-glint" id="fabToggle" aria-expanded="false" aria-controls="fabItems" aria-label="Hızlı iletişim menüsünü aç">
+  <button type="button" class="fab-trigger" id="fabToggle" aria-expanded="false" aria-controls="fabItems" aria-label="Hızlı iletişim menüsünü aç">
     <span class="swap-icon">
       <svg class="ic-open" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <svg class="ic-close" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

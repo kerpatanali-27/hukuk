@@ -17,14 +17,102 @@ const CEILINGS = [
   ["2015-01-01", 3541.37]
 ];
 const CEILING_VALID_UNTIL = "2026-12-31";
-const TAX_YEAR = 2026;
-const TAX_BRACKETS = [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]];
+// Ücret gelirleri tarifesi (2027: GVK Genel Tebliği Seri No: 337)
+const TAX_TABLES = {
+  2026: [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]],
+  2027: [[240000, 0.15], [500000, 0.20], [1900000, 0.27], [6700000, 0.35], [Infinity, 0.40]]
+};
+const taxYearFor = (y) => (TAX_TABLES[y] ? y : 2027);
 const STAMP_RATE = 0.00759;
-const FORM_ENDPOINT = "";
+const OFFICE_EMAIL = "kerpatanali@gmail.com";
 
 /* ===== TR / EN ÇEVİRİ SÖZLÜĞÜ ===== */
 const I18N = {
   tr: {
+    "ar.1.0": "İfade ve sorgu öncesi hazırlık",
+    "ar.1.1": "Tutukluluğa itiraz",
+    "ar.1.2": "Mağdur ve katılan vekilliği",
+    "ar.2.0": "Anlaşmalı boşanma protokolü",
+    "ar.2.1": "Velayet ve kişisel ilişki",
+    "ar.2.2": "Nafaka artırım ve indirim davaları",
+    "ar.3.0": "Ortaklık sözleşmeleri",
+    "ar.3.1": "Ticari alacak takibi",
+    "ar.3.2": "Genel kurul kararlarının iptali",
+    "ar.4.0": "İşe iade",
+    "ar.4.1": "Mobbing kaynaklı talepler",
+    "ar.4.2": "İş kazası tazminatı",
+    "ar.5.0": "Aydınlatma ve açık rıza metinleri",
+    "ar.5.1": "Veri ihlali bildirimi",
+    "ar.5.2": "İçerik kaldırma başvuruları",
+    "ar.6.0": "Tahliye taahhüdü ve ihtarname",
+    "ar.6.1": "Kira bedeli tespiti",
+    "ar.6.2": "Kat mülkiyeti uyuşmazlıkları",
+    "ar.more": "Sık görülen işler",
+    "g.0.t": "Gözaltına alınırsanız",
+    "g.0.0": "Susma hakkınız vardır.",
+    "g.0.1": "İfadeden önce avukat isteyebilirsiniz.",
+    "g.0.2": "Yakınlarınıza haber verilmesini isteyebilirsiniz.",
+    "g.0.3": "Okumadığınız tutanağı imzalamayın.",
+    "g.1.t": "Ödeme emri aldıysanız",
+    "g.1.0": "Tebliğ tarihini not edin.",
+    "g.1.1": "İlamsız takipte itiraz süresi 7 gündür.",
+    "g.1.2": "Kambiyo senedine dayalı takipte süre ve yol farklıdır.",
+    "g.1.3": "Süre geçerse takip kesinleşebilir.",
+    "g.2.t": "İşten çıkarıldıysanız",
+    "g.2.0": "Fesih bildirimini yazılı isteyin.",
+    "g.2.1": "Anlamadığınız ibraname veya istifa metnini imzalamayın.",
+    "g.2.2": "İşe iade için 1 ay içinde arabulucuya başvurun.",
+    "g.2.3": "Bordro, mesaj ve tanık bilgilerini saklayın.",
+    "g.3.t": "Kira uyuşmazlığında",
+    "g.3.0": "Sözleşmeyi ve ödeme dekontlarını saklayın.",
+    "g.3.1": "İhtarları yazılı ve ispatlanabilir yolla yapın.",
+    "g.3.2": "Kira davalarından önce arabuluculuk zorunludur.",
+    "g.3.3": "Anahtar teslimini tutanakla yapın.",
+    "g.title": "İlk Anda Bilmeniz Gerekenler",
+    "g.desc": "Genel bilgilendirmedir; somut olayınız için avukata danışın.",
+    "w.1.0": "Ceza soruşturma ve kovuşturmaları",
+    "w.1.1": "Bilişim suçları",
+    "w.1.2": "Ticari uyuşmazlıklar",
+    "w.2.0": "Boşanma ve velayet",
+    "w.2.1": "Miras paylaşımı",
+    "w.2.2": "İşçilik alacakları",
+    "w.3.0": "Kira ve tapu davaları",
+    "w.3.1": "Ticari sözleşmeler",
+    "w.3.2": "KVKK uyumu",
+    "team.note": "Görseller temsilidir.",
+    "nav.guide": "Rehber",
+    "team.age": "Yaş",
+    "tr.title": "Dosyanız Nasıl Takip Edilir?",
+    "tr.0.t": "Dava dosyası takibi",
+    "tr.0.d": "Her dosyanın mahkemesi, esas numarası, aşaması ve sıradaki işlemi tek yerde kayıtlı tutulur.",
+    "tr.1.t": "İcra dosyası takibi",
+    "tr.1.d": "Ödeme emri, itiraz, haciz ve tahsilat adımları tarihleriyle izlenir.",
+    "tr.2.t": "Duruşma ve süre ajandası",
+    "tr.2.d": "Duruşma günleri ve hak düşürücü süreler sorumlu avukata atanır ve önceden hatırlatılır.",
+    "tr.3.t": "Evrak düzeni",
+    "tr.3.d": "Dilekçe, tebligat ve deliller dosya bazında saklanır; gelen ve giden evrak kayda alınır.",
+    "tr.4.t": "Masraf ve hesap dökümü",
+    "tr.4.d": "Harç, gider avansı ve vekâlet ücreti kalemleri ayrı ayrı gösterilir.",
+    "tr.5.t": "Müvekkil bilgilendirme",
+    "tr.5.d": "Dosyadaki gelişmeler yazılı olarak aktarılır ve sorularınız sorumlu avukata iletilir.",
+    "hero.tap": "Vurmak için dokunun",
+    "dl.title": "Kaçırılmaması Gereken Süreler",
+    "dl.desc": "Genel kurallardır. Özel kanunlarda farklı süre olabilir; dosyanız için avukata danışın.",
+    "cnt.map": "Haritada aç",
+    "form.gmail": "Gmail ile gönder",
+    "form.mailApp": "E-posta uygulamasıyla gönder",
+    "dl.0.a": "İşe iade: arabulucuya başvuru",
+    "dl.0.b": "Fesih bildiriminden itibaren 1 ay",
+    "dl.1.a": "İşe iade: anlaşma olmazsa dava",
+    "dl.1.b": "Son tutanaktan itibaren 2 hafta",
+    "dl.2.a": "Kıdem ve ihbar tazminatı zamanaşımı",
+    "dl.2.b": "5 yıl",
+    "dl.3.a": "İlamsız icrada ödeme emrine itiraz",
+    "dl.3.b": "Tebliğden itibaren 7 gün",
+    "dl.4.a": "Hukuk davalarında istinaf",
+    "dl.4.b": "Gerekçeli kararın tebliğinden itibaren 2 hafta",
+    "dl.5.a": "İdari dava açma süresi",
+    "dl.5.b": "Kural olarak 60 gün (vergi mahkemesinde 30 gün)",
     pageTitle: "Timsah Hukuk Bürosu | Ümraniye, İstanbul",
     pageDesc: "Timsah Hukuk Bürosu: İstanbul Ümraniye merkezli hukuki danışmanlık ve dava takibi.",
     skip: "İçeriğe geç",
@@ -38,7 +126,7 @@ const I18N = {
     "nav.contact": "İletişim",
     "nav.cta": "Randevu",
     "hero.eyebrow": "ÜMRANİYE · İSTANBUL · AVUKATLIK VE DANIŞMANLIK",
-    "hero.title": "Hukukta Kesinlik,<br><span class=\"shimmer-text\">İlkeli ve Disiplinli</span> Temsil",
+    "hero.title": "Hukukta Kesinlik,<br><span class=\"accent\">İlkeli ve Disiplinli</span> Temsil",
     "hero.lead": "Timsah Hukuk Bürosu; bireysel ve kurumsal uyuşmazlıklarda mevzuat hâkimiyeti, sır saklama yükümlülüğü ve şeffaf süreç yönetimi ile hukuki temsil ve danışmanlık hizmeti sunar.",
     "hero.cta1": "Ön Görüşme Talep Et",
     "hero.cta2": "Çalışma Alanlarını İncele",
@@ -159,9 +247,9 @@ const I18N = {
     "form.summaryPh": "Konunun tarihçe ve temel hatlarını kısaca özetleyebilirsiniz.",
     "form.kvkkLink": "KVKK Aydınlatma Metni",
     "form.kvkkRest": "'ni okudum ve anladım.",
-    "form.submit": "Randevu Talebini Gönder",
-    "form.okTitle": "Talebiniz Kaydedildi",
-    "form.okText": "Randevu talebiniz tarafımıza ulaşmıştır; en kısa sürede iletişim bilgileriniz üzerinden dönüş yapılacaktır.",
+    "form.submit": "Talep E-postasını Hazırla",
+    "form.okTitle": "E-postanız hazır",
+    "form.okText": "Talep henüz iletilmedi. Aşağıdan birini seçin ve açılan e-postada Gönder’e basın.",
     "form.demo": "Demo modu: Form henüz bir sunucu uç noktasına bağlı değildir; bilgileriniz dışarıya iletilmemiştir.",
     "form.newReq": "Yeni Talep Oluştur",
     "faq.eyebrow": "08 · MERAK EDİLENLER",
@@ -196,6 +284,90 @@ const I18N = {
     "float.menu": "İletişim"
   },
   en: {
+    "ar.1.0": "Preparation before statements",
+    "ar.1.1": "Objection to detention",
+    "ar.1.2": "Representation of victims",
+    "ar.2.0": "Uncontested divorce protocol",
+    "ar.2.1": "Custody and visitation",
+    "ar.2.2": "Alimony adjustment",
+    "ar.3.0": "Shareholder agreements",
+    "ar.3.1": "Commercial debt recovery",
+    "ar.3.2": "Annulment of general assembly resolutions",
+    "ar.4.0": "Reinstatement",
+    "ar.4.1": "Workplace harassment claims",
+    "ar.4.2": "Work accident compensation",
+    "ar.5.0": "Privacy notices and consent texts",
+    "ar.5.1": "Data breach notification",
+    "ar.5.2": "Content removal requests",
+    "ar.6.0": "Eviction undertakings and notices",
+    "ar.6.1": "Rent determination",
+    "ar.6.2": "Condominium disputes",
+    "ar.more": "Typical matters",
+    "g.0.t": "If you are taken into custody",
+    "g.0.0": "You have the right to remain silent.",
+    "g.0.1": "You may ask for a lawyer before giving a statement.",
+    "g.0.2": "You may ask for your relatives to be informed.",
+    "g.0.3": "Do not sign a record you have not read.",
+    "g.1.t": "If you receive a payment order",
+    "g.1.0": "Note the date of service.",
+    "g.1.1": "In enforcement without judgment you have 7 days to object.",
+    "g.1.2": "Bills and cheques follow a different period and route.",
+    "g.1.3": "If the period passes, the proceeding may become final.",
+    "g.2.t": "If you are dismissed",
+    "g.2.0": "Ask for the termination notice in writing.",
+    "g.2.1": "Do not sign a release or resignation you do not understand.",
+    "g.2.2": "For reinstatement, apply to a mediator within 1 month.",
+    "g.2.3": "Keep payslips, messages and witness details.",
+    "g.3.t": "In a lease dispute",
+    "g.3.0": "Keep the contract and payment receipts.",
+    "g.3.1": "Send notices in writing by a provable method.",
+    "g.3.2": "Mediation is required before lease lawsuits.",
+    "g.3.3": "Record the key handover in writing.",
+    "g.title": "What to Know First",
+    "g.desc": "General information; consult a lawyer about your case.",
+    "w.1.0": "Criminal investigations and trials",
+    "w.1.1": "Cybercrime",
+    "w.1.2": "Commercial disputes",
+    "w.2.0": "Divorce and custody",
+    "w.2.1": "Inheritance",
+    "w.2.2": "Employment claims",
+    "w.3.0": "Lease and title cases",
+    "w.3.1": "Commercial contracts",
+    "w.3.2": "Data protection compliance",
+    "team.note": "Images are representative.",
+    "nav.guide": "Guide",
+    "team.age": "Age",
+    "tr.title": "How Your File Is Tracked",
+    "tr.0.t": "Litigation files",
+    "tr.0.d": "Court, file number, stage and next step of every case are recorded in one place.",
+    "tr.1.t": "Enforcement files",
+    "tr.1.d": "Payment orders, objections, attachments and collections are tracked by date.",
+    "tr.2.t": "Hearings and deadlines",
+    "tr.2.d": "Hearing dates and strict deadlines are assigned to an attorney with advance reminders.",
+    "tr.3.t": "Documents",
+    "tr.3.d": "Pleadings, notices and evidence are kept per file; incoming and outgoing papers are logged.",
+    "tr.4.t": "Costs and accounts",
+    "tr.4.d": "Court fees, expense advances and attorney fees are itemised separately.",
+    "tr.5.t": "Client updates",
+    "tr.5.d": "Developments are reported in writing and your questions reach the responsible attorney.",
+    "hero.tap": "Tap to strike",
+    "dl.title": "Deadlines Not to Miss",
+    "dl.desc": "General rules. Special statutes may differ; consult a lawyer about your file.",
+    "cnt.map": "Open map",
+    "form.gmail": "Send with Gmail",
+    "form.mailApp": "Send with mail app",
+    "dl.0.a": "Reinstatement: apply to mediator",
+    "dl.0.b": "1 month from termination notice",
+    "dl.1.a": "Reinstatement: lawsuit if no settlement",
+    "dl.1.b": "2 weeks from final minutes",
+    "dl.2.a": "Limitation for severance and notice pay",
+    "dl.2.b": "5 years",
+    "dl.3.a": "Objection to payment order",
+    "dl.3.b": "7 days from service",
+    "dl.4.a": "Appeal in civil cases",
+    "dl.4.b": "2 weeks from service of reasoned judgment",
+    "dl.5.a": "Administrative lawsuit",
+    "dl.5.b": "Generally 60 days (tax court 30 days)",
     pageTitle: "Timsah Law Firm | Ümraniye, Istanbul",
     pageDesc: "Timsah Law Firm: Legal counsel, dispute resolution, and litigation based in Ümraniye, Istanbul.",
     skip: "Skip to content",
@@ -209,7 +381,7 @@ const I18N = {
     "nav.contact": "Contact",
     "nav.cta": "Appointment",
     "hero.eyebrow": "ÜMRANİYE · ISTANBUL · ATTORNEYS AT LAW",
-    "hero.title": "Precision in Law,<br><span class=\"shimmer-text\">Principled &amp; Disciplined</span> Counsel",
+    "hero.title": "Precision in Law,<br><span class=\"accent\">Principled &amp; Disciplined</span> Counsel",
     "hero.lead": "Timsah Law Firm provides legal representation and advisory services in individual and corporate matters, anchored in statutory rigor, confidentiality, and transparent process management.",
     "hero.cta1": "Request Consultation",
     "hero.cta2": "View Practice Areas",
@@ -330,9 +502,9 @@ const I18N = {
     "form.summaryPh": "Briefly outline the timeline and core nature of the matter.",
     "form.kvkkLink": "KVKK Privacy Notice",
     "form.kvkkRest": " — I have read and understood it.",
-    "form.submit": "Submit Request",
-    "form.okTitle": "Request Received",
-    "form.okText": "Your appointment request has been logged. Our office will contact you using the details provided.",
+    "form.submit": "Prepare Request Email",
+    "form.okTitle": "Your email is ready",
+    "form.okText": "Not sent yet. Choose an option below, then press Send in the email that opens.",
     "form.demo": "Demo mode: The form is not yet connected to a live server endpoint; your information was not transmitted.",
     "form.newReq": "Submit Another Request",
     "faq.eyebrow": "08 · GENERAL INFORMATION",
@@ -379,7 +551,7 @@ const KVKK_CONTENT = {
     { type: "h4", text: "1. Veri Sorumlusu" },
     { type: "p", text: "Timsah Hukuk Bürosu — Saray Mah. Dr. Adnan Büyükdeniz Cad. No: 14, Kat: 6, 34768 Ümraniye / İstanbul. E-posta: kerpatanali@gmail.com" },
     { type: "h4", text: "2. İşlenen Kişisel Veriler ve Amaçları" },
-    { type: "p", text: "Randevu formuyla paylaştığınız ad-soyad, telefon, e-posta, konu kategorisi, görüşme tercihi ve kısa olay özeti; yalnızca iletişim faaliyetlerinin yürütülmesi ve ön değerlendirme randevusunun planlanması amacıyla işlenir." },
+    { type: "p", text: "Randevu formuyla paylaştığınız ad-soyad, telefon, e-posta, konu kategorisi, görüşme tercihi ve kısa olay özeti; yalnızca iletişim faaliyetlerinin yürütülmesi ve ön değerlendirme randevusunun planlanması amacıyla işlenir. Form bilgileri sitede saklanmaz; sizin e-posta hesabınızdan gönderdiğiniz iletiyle bize ulaşır." },
     { type: "h4", text: "3. Hukuki Sebep ve Aktarım" },
     { type: "p", text: "Verileriniz KVKK md. 5/2-(c) ve md. 5/2-(f) uyarınca işlenmekte olup kanuni zorunluluklar dışında üçüncü kişi veya kurumlarla paylaşılmaz." },
     { type: "h4", text: "4. Haklarınız" },
@@ -390,7 +562,7 @@ const KVKK_CONTENT = {
     { type: "h4", text: "1. Data Controller" },
     { type: "p", text: "Timsah Law Firm — Saray Mah. Dr. Adnan Büyükdeniz Cad. No: 14, Kat: 6, 34768 Ümraniye / Istanbul. Email: kerpatanali@gmail.com" },
     { type: "h4", text: "2. Processed Data and Purposes" },
-    { type: "p", text: "Full name, phone number, email address, legal topic, meeting preference, and brief summary submitted through the appointment form are processed solely to coordinate communications and schedule consultations." },
+    { type: "p", text: "Full name, phone number, email address, legal topic, meeting preference, and brief summary submitted through the appointment form are processed solely to coordinate communications and schedule consultations. The site does not store form data; it reaches us only through the email you send from your own account." },
     { type: "h4", text: "3. Legal Basis and Transfer" },
     { type: "p", text: "Personal data is processed under Articles 5/2-(c) and 5/2-(f) of Law No. 6698 and is never shared with third parties except where required by law." },
     { type: "h4", text: "4. Your Rights" },
@@ -552,232 +724,84 @@ function showToast(message, isError = false) {
   }, 3200);
 }
 
-/* ===== HUKUK ÇEKİCİ İMLECİ, ALTIN PARILTI & 4. KONFETİ PATLAMASI ===== */
-let fireConfetti = () => {};
+/* ===== TOKMAK SESİ VE VURUŞ ===== */
+let soundOn = true;
+try { soundOn = localStorage.getItem("timsah_sound") !== "off"; } catch { /* ignore */ }
+let audioCtx = null;
 
-(function initCanvasEffects() {
-  const canvas = $("sparkleCanvas");
-  const cursor = $("gavelCursor");
-  if (!canvas || reducedMotion) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let width = window.innerWidth;
-  let height = window.innerHeight;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  const particles = [];
-  const confetti = [];
-  const rings = [];
-
-  function spawnSpark(x, y, vx, vy, size, life, isStar) {
-    if (particles.length > 150) particles.shift();
-    particles.push({
-      x, y, vx, vy, size, life, maxLife: life, isStar,
-      color: Math.random() > 0.35 ? "#E8C574" : "#E5C4A9"
-    });
-  }
-
-  function burstGold(x, y) {
-    rings.push({ x, y, r: 4, maxR: 38, life: 0.34, maxLife: 0.34 });
-    for (let i = 0; i < 18; i++) {
-      const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.35;
-      const speed = 1.4 + Math.random() * 3.8;
-      spawnSpark(
-        x, y,
-        Math.cos(angle) * speed, Math.sin(angle) * speed - 0.6,
-        1.6 + Math.random() * 2.8, 0.45 + Math.random() * 0.32,
-        Math.random() > 0.45
-      );
-    }
-  }
-
-  // 4. Konfeti patlaması (tema paletine uygun: sıcak bej, altın, bordo, adaçayı)
-  fireConfetti = function (originX = width / 2, originY = height * 0.42) {
-    const palette = ["#E5C4A9", "#E8C574", "#530506", "#969588", "#F2EAE1"];
-    for (let i = 0; i < 72; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 8.5;
-      confetti.push({
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4.2,
-        w: 5 + Math.random() * 6,
-        h: 3 + Math.random() * 4,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.28,
-        life: 1.5 + Math.random() * 0.9,
-        maxLife: 2.4,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      });
-    }
-  };
-
-  if (finePointer && cursor) {
-    document.body.classList.add("has-gavel-cursor");
-    let lastTrailX = -100, lastTrailY = -100, strikeTimer = 0;
-
-    document.addEventListener("pointermove", (e) => {
-      const px = e.clientX, py = e.clientY;
-      cursor.classList.add("visible");
-      cursor.style.transform = `translate3d(${px - 10}px, ${py - 10}px, 0)`;
-      const interactive = e.target.closest('a, button, input, select, textarea, label, [role="button"]');
-      cursor.classList.toggle("hovering", Boolean(interactive));
-
-      if (Math.hypot(px - lastTrailX, py - lastTrailY) > 14) {
-        lastTrailX = px;
-        lastTrailY = py;
-        spawnSpark(
-          px + (Math.random() - 0.5) * 6, py + (Math.random() - 0.5) * 6,
-          (Math.random() - 0.5) * 0.4, -0.35 - Math.random() * 0.5,
-          1.2 + Math.random() * 1.4, 0.38 + Math.random() * 0.25,
-          Math.random() > 0.6
-        );
-      }
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => cursor.classList.remove("visible"));
-    document.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      cursor.classList.remove("striking");
-      void cursor.offsetWidth;
-      cursor.classList.add("striking");
-      burstGold(e.clientX, e.clientY);
-      clearTimeout(strikeTimer);
-      strikeTimer = setTimeout(() => cursor.classList.remove("striking"), 150);
-    });
-  }
-
-  function drawStar(cx, cy, size, alpha, color) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    ctx.moveTo(0, -size * 1.6);
-    ctx.quadraticCurveTo(0, 0, size * 1.6, 0);
-    ctx.quadraticCurveTo(0, 0, 0, size * 1.6);
-    ctx.quadraticCurveTo(0, 0, -size * 1.6, 0);
-    ctx.quadraticCurveTo(0, 0, 0, -size * 1.6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  let lastTime = performance.now();
-  function animate(now) {
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = rings.length - 1; i >= 0; i--) {
-      const r = rings[i];
-      r.life -= dt;
-      if (r.life <= 0) { rings.splice(i, 1); continue; }
-      const p = 1 - r.life / r.maxLife;
-      ctx.save();
-      ctx.globalAlpha = (1 - p) * 0.72;
-      ctx.strokeStyle = "#E8C574";
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.r + (r.maxR - r.r) * (1 - Math.pow(1 - p, 3)), 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.life -= dt;
-      if (p.life <= 0) { particles.splice(i, 1); continue; }
-      p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy += 0.04;
-      const a = Math.max(0, p.life / p.maxLife);
-      if (p.isStar) {
-        drawStar(p.x, p.y, p.size * a, a * 0.95, p.color);
-      } else {
-        ctx.save();
-        ctx.globalAlpha = a * 0.9;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * a, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    for (let i = confetti.length - 1; i >= 0; i--) {
-      const c = confetti[i];
-      c.life -= dt;
-      if (c.life <= 0) { confetti.splice(i, 1); continue; }
-      c.x += c.vx;
-      c.y += c.vy;
-      c.vy += 0.22;
-      c.vx *= 0.985;
-      c.rot += c.vrot;
-      const a = Math.min(1, c.life / 0.65);
-      ctx.save();
-      ctx.translate(c.x, c.y);
-      ctx.rotate(c.rot);
-      ctx.globalAlpha = a;
-      ctx.fillStyle = c.color;
-      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-      ctx.restore();
-    }
-
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
-})();
-
-/* ===== 11. DAĞILAN YAZI (Harf Parçalama) ===== */
-document.querySelectorAll(".scatter-text").forEach((el) => {
-  const text = el.dataset.scatter || el.textContent;
-  el.textContent = "";
-  [...text].forEach((ch, i) => {
-    const span = document.createElement("span");
-    span.className = "scatter-char";
-    span.textContent = ch;
-    const dx = ((i % 2 === 0 ? -1 : 1) * (4 + (i * 3) % 7));
-    const dy = ((i % 3 === 0 ? -1 : 1) * (3 + (i * 2) % 6));
-    const dr = ((i % 2 === 0 ? -1 : 1) * (8 + (i * 5) % 14));
-    span.style.setProperty("--sx", `${dx}px`);
-    span.style.setProperty("--sy", `${dy}px`);
-    span.style.setProperty("--sr", `${dr}deg`);
-    el.appendChild(span);
+function playGavel() {
+  if (!soundOn) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audioCtx = audioCtx || new AC();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const t = audioCtx.currentTime;
+  // Ahşap gövde: hızla sönen iki alçak ton
+  [[190, 0.9, 0.16], [430, 0.35, 0.08]].forEach(([freq, vol, len]) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.6, t + len);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + len);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + len);
   });
+  // Çarpma anı: kısa gürültü
+  const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.03), audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+  const noise = audioCtx.createBufferSource();
+  const filter = audioCtx.createBiquadFilter();
+  const g = audioCtx.createGain();
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  g.gain.value = 0.5;
+  noise.buffer = buf;
+  noise.connect(filter).connect(g).connect(audioCtx.destination);
+  noise.start(t);
+}
+
+function restart(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+const gavel = $("gavelCursor");
+if (finePointer) {
+  document.addEventListener("pointermove", (e) => {
+    document.body.classList.add("has-gavel");
+    gavel.style.translate = `${e.clientX}px ${e.clientY}px`;
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => document.body.classList.remove("has-gavel"));
+}
+
+// Sol tık: tokmak iner, ses vuruş anında gelir
+document.addEventListener(finePointer ? "pointerdown" : "click", (e) => {
+  if (e.button !== 0 || e.target.closest("#soundBtn")) return;
+  if (finePointer) restart(gavel, "hit");
+  setTimeout(playGavel, finePointer ? 90 : 0);
+  if (e.target.closest("a, button, input, select, textarea, label, .modal")) return;
+  const fx = $("strike");
+  fx.style.left = `${e.clientX}px`;
+  fx.style.top = `${e.clientY}px`;
+  restart(fx, "go");
 });
 
-/* ===== 1. 3D EĞİLME ===== */
-if (finePointer && !reducedMotion) {
-  document.querySelectorAll(".tilt-3d").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const rx = (0.5 - y) * 9;
-      const ry = (x - 0.5) * 9;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-      card.style.setProperty("--gx", `${x * 100}%`);
-      card.style.setProperty("--gy", `${y * 100}%`);
-      card.style.setProperty("--glint-o", "1");
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-      card.style.setProperty("--glint-o", "0");
-    });
-  });
+const soundBtn = $("soundBtn");
+function syncSound() {
+  soundBtn.textContent = currentLang === "en" ? (soundOn ? "Sound on" : "Sound off") : (soundOn ? "Ses açık" : "Ses kapalı");
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
 }
+soundBtn.addEventListener("click", () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem("timsah_sound", soundOn ? "on" : "off"); } catch { /* ignore */ }
+  syncSound();
+  playGavel();
+});
 
 /* ===== 2. RAKAM GİRİŞİ (Count-up / Rolling Digits) ===== */
 function animateValue(el, target, formatter = (v) => String(Math.round(v)), duration = 680) {
@@ -1170,9 +1194,9 @@ function noticeWeeks({ totalMonths, days }) {
   if (totalMonths < 36 || (totalMonths === 36 && days === 0)) return 6;
   return 8;
 }
-function incomeTax(base) {
+function incomeTax(base, year) {
   let tax = 0, lower = 0;
-  for (const [upper, rate] of TAX_BRACKETS) {
+  for (const [upper, rate] of TAX_TABLES[taxYearFor(year)]) {
     if (base <= lower) break;
     tax += (Math.min(base, upper) - lower) * rate;
     lower = upper;
@@ -1215,15 +1239,15 @@ function renderCalcResult(snap, roll = true) {
   if (snap.eligible && snap.endValue > CEILING_VALID_UNTIL && snap.wage > snap.ceiling) {
     warnings.push(
       isEn
-        ? "No severance ceiling is entered for the selected future date; the latest available cap was used."
-        : "Seçtiğiniz tarih için kıdem tavanı henüz sisteme girilmedi; önceki dönemin tavanı kullanıldı."
+        ? "The 2027 severance ceiling is not entered yet; the July–December 2026 cap was used, so the real amount may be higher."
+        : "2027 kıdem tavanı henüz sisteme girilmedi; Temmuz–Aralık 2026 tavanı kullanıldı. Gerçek tutar daha yüksek olabilir."
     );
   }
-  if (snap.endYear !== TAX_YEAR) {
+  if (snap.endYear !== taxYearFor(snap.endYear)) {
     warnings.push(
       isEn
-        ? `Notice pay income tax used ${TAX_YEAR} brackets; results may differ for other years.`
-        : `İhbar gelir vergisi ${TAX_YEAR} yılı dilimleriyle hesaplandı; farklı yıllarda net tutar değişebilir.`
+        ? `Notice pay income tax used ${taxYearFor(snap.endYear)} brackets; results may differ for other years.`
+        : `İhbar gelir vergisi ${taxYearFor(snap.endYear)} yılı dilimleriyle hesaplandı; farklı yıllarda net tutar değişebilir.`
     );
   }
   $("calcWarnings").replaceChildren(...warnings.map((t) => {
@@ -1288,7 +1312,7 @@ calcForm.addEventListener("submit", (event) => {
   const kStamp = round(kGross * STAMP_RATE);
   const weeks = noticeWeeks(duration);
   const iGross = round((wage / 30) * weeks * 7);
-  const iTax = round(incomeTax(taxBase + iGross) - incomeTax(taxBase));
+  const iTax = round(incomeTax(taxBase + iGross, end.getUTCFullYear()) - incomeTax(taxBase, end.getUTCFullYear()));
   const iStamp = round(iGross * STAMP_RATE);
 
   lastCalcSnapshot = {
@@ -1332,7 +1356,7 @@ form.addEventListener("change", (e) => {
   if (e.target.name) form.querySelectorAll(`[name="${e.target.name}"]`).forEach((el) => el.classList.remove("invalid"));
 });
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   const isEn = currentLang === "en";
   const data = new FormData(form);
@@ -1386,37 +1410,21 @@ form.addEventListener("submit", async (event) => {
   }
 
   showAlert(formAlert, "");
-  const btn = form.querySelector('[type="submit"]');
-  btn.disabled = true;
-
-  try {
-    if (FORM_ENDPOINT) {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
-    }
-    form.reset();
-    form.hidden = true;
-    $("demoNote").hidden = Boolean(FORM_ENDPOINT);
-    formSuccess.hidden = false;
-    formSuccess.classList.remove("animate-in");
-    void formSuccess.offsetWidth;
-    formSuccess.classList.add("animate-in");
-    formSuccess.focus();
-
-    // 4. Konfeti patlaması + 17. Bildirim
-    const sr = formSuccess.getBoundingClientRect();
-    fireConfetti(sr.left + sr.width / 2, sr.top + 80);
-    showToast(isEn ? "Appointment request recorded" : "Randevu talebiniz başarıyla alındı");
-  } catch {
-    showAlert(formAlert, isEn ? "Submission failed. Please try again or call us." : "Talebiniz gönderilemedi. Lütfen tekrar deneyin veya telefonla ulaşın.");
-  } finally {
-    btn.disabled = false;
-  }
+  const subject = `${isEn ? "Appointment request" : "Randevu talebi"}: ${data.get("topic")} - ${data.get("name")}`;
+  const body = ["name", "phone", "email", "topic", "meeting", "summary"]
+    .map((k) => `${labels[k]}: ${data.get(k)}`)
+    .join("\n");
+  const q = encodeURIComponent;
+  $("gmailLink").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${OFFICE_EMAIL}&su=${q(subject)}&body=${q(body)}`;
+  $("mailLink").href = `mailto:${OFFICE_EMAIL}?subject=${q(subject)}&body=${q(body)}`;
+  form.reset();
+  form.hidden = true;
+  formSuccess.hidden = false;
+  formSuccess.focus();
 });
 
 $("newRequest").addEventListener("click", () => {
   formSuccess.hidden = true;
-  formSuccess.classList.remove("animate-in");
   form.hidden = false;
   form.querySelector('[name="name"]')?.focus();
 });
